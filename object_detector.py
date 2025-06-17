@@ -104,7 +104,7 @@ def encode_labels(labels):
 def load_model():
     """Loads the detection model from directory DETECTION_MODEL_DIR"""
     model = tf.saved_model.load(DETECTION_MODEL_DIR)
-    return model.signatures['serving_default']
+    return model.signatures['serving_default']  # type: ignore
 
 
 detection_model = load_model()

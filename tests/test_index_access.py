@@ -1,11 +1,13 @@
-import json
-import os
 from index_access import IndexAccess
+import pytest
 
 
-def test_add_image(tmp_path):
-    index = IndexAccess(tmp_path / "test_index.json")
+@pytest.fixture
+def index(tmp_path):
+    return IndexAccess(tmp_path / "test_index.json")
 
+
+def test_add_image(index):
     index.add_image("image1.jpg", {"chair", "dining table"})
     assert index.get_labels("image1.jpg") == {"chair", "dining table"}
 
@@ -13,9 +15,7 @@ def test_add_image(tmp_path):
     assert index.get_labels("image2.jpg") == {"car", "person", "truck"}
 
 
-def test_get_labels(tmp_path):
-    index = IndexAccess(tmp_path / "test_index.json")
-
+def test_get_labels(index):
     index.add_image("image1.jpg", {"chair", "dining table"})
     index.add_image("image2.jpg", {"car", "person", "truck"})
 
@@ -24,9 +24,7 @@ def test_get_labels(tmp_path):
     assert index.get_labels("non_existent.jpg") == set()
 
 
-def test_get_all_images(tmp_path):
-    index = IndexAccess(tmp_path / "test_index.json")
-
+def test_get_all_images(index):
     index.add_image("image1.jpg", {"chair", "dining table"})
     index.add_image("image2.jpg", {"car", "person", "truck"})
 
