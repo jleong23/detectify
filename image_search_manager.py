@@ -22,7 +22,7 @@ class ImageSearchManager:
         :param image_path: Path to the image file to be added.
         """
         labels = self.get_image_labels(image_path)
-        # add image to index with detected labels
+
         self.index.add_image(image_path, labels)
 
     def find_similar(self, image_path: str, k: int = 1, return_scores=False):
@@ -72,7 +72,7 @@ class ImageSearchManager:
         """
         Search for images that match the given query terms(labels).
 
-        :param query_terms: List of labels to s earch for.
+        :param query_terms: List of labels to search for.
         :param match_all: If True, return images that match all terms. 
                           Else, return images that match any term.
         :return: List of image paths that match the query.

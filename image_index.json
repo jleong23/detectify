@@ -1,7 +1,16 @@
 {
   "example_images/image1.jpg": [
     "dining table",
-    "potted plant",
+    "chair",
+    "potted plant"
+  ],
+  "example_images/image2.jpg": [
+    "person",
+    "car",
+    "truck"
+  ],
+  "example_images/image3.jpg": [
+    "person",
     "chair"
   ],
   "example_images/image7.jpg": [
@@ -15,17 +24,8 @@
     "car"
   ],
   "example_images/image5.jpg": [
-    "car",
     "person",
+    "car",
     "traffic light"
-  ],
-  "example_images/image2.jpg": [
-    "car",
-    "truck",
-    "person"
-  ],
-  "example_images/image3.jpg": [
-    "person",
-    "chair"
   ]
 }

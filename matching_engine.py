@@ -25,6 +25,7 @@ def cosine_similarity(vec1: np.ndarray, vec2: np.ndarray) -> float:
 def find_similar_images(image_labels: set[str], database: dict[str, set[str]], k: int) -> list[tuple[str, float]]:
     """
     Find the top k most similar images in the database based on their labels.
+
     :param image_labels: Labels of the input image.
     :param database: A dictionary where keys are image paths and values are sets of labels.
     :param k: Number of top similar images to return.

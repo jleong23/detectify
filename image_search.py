@@ -10,6 +10,7 @@ import object_detector
 
 # Create a global instance of ImageSearchManager to manage image search operations
 manager = ImageSearchManager()
+image_directory = "example_images"
 
 
 @click.group()
@@ -37,13 +38,17 @@ def add(image_path):
     print(f"Detected objects: {','.join(sorted(labels))}")
 
 
-def index_images(image_path):
+def index_images(image_directory: str) -> None:
     """
     Index all images in the specified directory or a single image file if they have not been indexed yet.
     :param image_path: Path to the directory or a single image file.
     """
-    for filename in os.listdir("example_images"):
-        path = os.path.join("example_images", filename)
+    if not os.path.exists(image_directory):
+        print(f"Path does not exist: {image_directory}")
+        return
+
+    for filename in os.listdir(image_directory):
+        path = os.path.join(image_directory, filename)
         if filename.lower().endswith(('.png', '.jpg', '.jpeg')):
             if path not in manager.get_database():
                 manager.add_image(path)
@@ -61,7 +66,7 @@ def search(all, terms):
                 If False, return images that match any term.
     :param terms: Object labels to search for.
     """
-    index_images("example_images")
+    index_images(image_directory)
     matched_images = sorted(manager.search(terms, match_all=all))
 
     # Print the results
@@ -83,7 +88,7 @@ def similar(k, image_path):
     :param image_path: Path to the input image file.
     """
 
-    index_images("example_images")
+    index_images(image_directory)
 
     # Get top k similar images with scores
     image_scores = manager.find_similar(image_path, k=k, return_scores=True)

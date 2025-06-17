@@ -1,6 +1,6 @@
 """
-Module for loading images using matplotlib.
-This module provides a function to load an image from a specified file path"""
+This module provides functionality to load images from a specified file path.
+"""
 
 import matplotlib.image as mpimg  # Import image readiing module
 
@@ -9,15 +9,18 @@ def load_image(image_path):
     """
     Load an image from the given path.
 
-    :param image_path: Image file path to the image you want to lead.
+    :param image_path: Path to the image file.
     :return: Returns image as a numpy array if successful. Else, returns None.
     """
     try:
-        # Read image
+        # Read image file
         image = mpimg.imread(image_path)
         return image
     except FileNotFoundError:
+        # Handle case where file does not exist
         print(f"File not found: {image_path}")
     except OSError as e:
+        # Handle other errors such as unsupported file format
         print(f"Error reading file {image_path}: {e}")
+
     return None

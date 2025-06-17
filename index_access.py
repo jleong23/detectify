@@ -3,6 +3,7 @@ index_access.py
 A module for managing persistent storage of image labels using a JSON file."""
 import os
 import json
+from typing import Dict, Set
 
 
 class IndexAccess:
@@ -12,7 +13,7 @@ class IndexAccess:
 
     def __init__(self, db_file="image_index.json"):
         """ 
-        Initialize the IndexAccess with speicifed database file.
+        Initialize the IndexAccess with specified database file.
 
         :param db_file: Path to the JSON file where image labels are stored.
         """
@@ -20,9 +21,9 @@ class IndexAccess:
         # Load existing database or create a new one if it doesn't exist.
         self.database = self.load_database()
 
-    def load_database(self) -> dict[str, set[str]]:
+    def load_database(self) -> Dict[str, Set[str]]:
         """
-        Load databse from JSON file.
+        Load database from JSON file.
         Each key is an image path and the value is a set of labels associated with that image.
 
         :return: A dictionary where keys are image paths and values are sets of labels. 
@@ -41,7 +42,7 @@ class IndexAccess:
 
     def save_database(self) -> None:
         """
-        Save the current in-memoy database to the JSON file.
+        Save the current in-memory database to the JSON file.
         Converts sets to lists for JSON.
         """
         try:
@@ -55,14 +56,15 @@ class IndexAccess:
 
     def add_image(self, image_path: str, labels: set[str]):
         """
-          Add an image with its associated labels to the database, or update extsting labels.
+          Add an image with its associated labels to the database, or update existing labels.
 
           :param image_path: Path to the image file.
           :param labels: A set of labels to associate with the image.
         """
-        self.database[image_path] = set(labels)
-        # Save to disk immediately after adding or updating.
-        self.save_database()
+        if self.database.get(image_path) != labels:
+            self.database[image_path] = set(labels)
+            # Save to disk immediately after adding or updating.
+            self.save_database()
 
     def get_labels(self, image_path: str) -> set[str]:
         """
@@ -74,7 +76,7 @@ class IndexAccess:
         """
         return self.database.get(image_path, set())
 
-    def get_all_images(self):
+    def get_all_images(self) -> Dict[str, Set[str]]:
         """
           Get all images in the database.
 
