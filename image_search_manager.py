@@ -4,6 +4,8 @@ ImageSearchManager class for managing image search operations.
 from matching_engine import find_similar_images
 from object_detector import detect_objects
 from index_access import IndexAccess
+from similarity_calculation import CosineSimilarity
+from object_detector import ALL_LABELS
 
 
 class ImageSearchManager:
@@ -39,9 +41,12 @@ class ImageSearchManager:
         # Detect labels in the input image
         image_labels = self.get_image_labels(image_path)
 
+        calculation = CosineSimilarity(ALL_LABELS)
+
         print(f"Labels for input image: {image_labels}")
         # Find k most similar images based on labels
-        results = find_similar_images(set(image_labels), database, k)
+        results = find_similar_images(
+            set(image_labels), database, k, calculation, exclude_path=image_path)
 
         if return_scores:
             return results
