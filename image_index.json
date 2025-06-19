@@ -1,31 +1,31 @@
 {
   "example_images/image1.jpg": [
-    "chair",
     "dining table",
-    "potted plant"
+    "potted plant",
+    "chair"
   ],
   "example_images/image2.jpg": [
     "person",
-    "car",
-    "truck"
-  ],
-  "example_images/image3.jpg": [
-    "chair",
-    "person"
+    "truck",
+    "car"
   ],
   "example_images/image6.jpg": [
-    "chair",
-    "couch"
+    "couch",
+    "chair"
+  ],
+  "example_images/image7.jpg": [
+    "potted plant"
   ],
   "example_images/image4.jpg": [
     "car"
   ],
   "example_images/image5.jpg": [
-    "traffic light",
     "person",
-    "car"
+    "car",
+    "traffic light"
   ],
-  "example_images/image7.jpg": [
-    "potted plant"
+  "example_images/image3.jpg": [
+    "person",
+    "chair"
   ]
 }

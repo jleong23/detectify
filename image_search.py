@@ -5,11 +5,12 @@ A command line interface for managing and searching images based on detected obj
 import os
 import click
 from image_search_manager import ImageSearchManager
-import object_detector
+from json_index_storage import JSONIndexStorage
 
 
 # Create a global instance of ImageSearchManager to manage image search operations
-manager = ImageSearchManager()
+storage = JSONIndexStorage()
+manager = ImageSearchManager(storage)
 image_directory = "example_images"
 
 

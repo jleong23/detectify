@@ -6,6 +6,7 @@ from object_detector import detect_objects
 from index_access import IndexAccess
 from similarity_calculation import CosineSimilarity
 from object_detector import ALL_LABELS
+from index_storage import IndexStorage
 
 
 class ImageSearchManager:
@@ -14,9 +15,9 @@ class ImageSearchManager:
     finding similar images, searching by labels, and retrieving labels.
     """
 
-    def __init__(self):
+    def __init__(self, storage: IndexStorage):
         # Initialise IndexAccess instance
-        self.index = IndexAccess()
+        self.index = IndexAccess(storage)
 
     def add_image(self, image_path: str) -> None:
         """
