@@ -5,7 +5,7 @@ This module provides functionality to load images from a specified file path.
 import matplotlib.image as mpimg  # Import image readiing module
 
 
-def load_image(image_path):
+def load_image(image_path: str):
     """
     Load an image from the given path.
 

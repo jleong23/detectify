@@ -4,7 +4,7 @@ This module provides functionality to find similar images based on their labels.
 """
 import numpy as np
 from object_detector import ALL_LABELS
-from similarity_calculation import SimilarityCalculation, CosineSimilarity
+from similarity_calculation import ISimilarityCalculator, CosineSimilarity
 from typing import Set, Dict, List, Tuple
 
 # def cosine_similarity(vec1: np.ndarray, vec2: np.ndarray) -> float:
@@ -16,7 +16,7 @@ from typing import Set, Dict, List, Tuple
 #     return dot_product / norm_product if norm_product != 0 else 0.0
 
 
-def find_similar_images(image_labels: set[str], database: dict[str, set[str]], k: int, calculation: SimilarityCalculation, exclude_path: str) -> list[tuple[str, float]]:
+def find_similar_images(image_labels: set[str], database: dict[str, set[str]], k: int, calculation: ISimilarityCalculator, exclude_path: str) -> list[tuple[str, float]]:
     """
     Find the top k most similar images in the database based on their labels.
 

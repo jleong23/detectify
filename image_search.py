@@ -27,7 +27,7 @@ def main():
 
 @main.command()
 @click.argument('image_path', type=click.Path(exists=True, dir_okay=False))
-def add(image_path):
+def add(image_path: str) -> None:
     """
     Add an image to the database by detecting its objects and storing them.
 

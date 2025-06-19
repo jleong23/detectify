@@ -4,13 +4,13 @@ from typing import Set
 from object_detector import ALL_LABELS
 
 
-class SimilarityCalculation(ABC):
+class ISimilarityCalculator(ABC):
     @abstractmethod
     def calculate_similarity(self, label1: Set[str], label2: Set[str]) -> float:
         pass
 
 
-class CosineSimilarity(SimilarityCalculation):
+class CosineSimilarity(ISimilarityCalculator):
     def __init__(self, all_labels: dict[int, str]):
         self.all_labels = all_labels
 
