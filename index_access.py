@@ -1,6 +1,7 @@
 """
 index_access.py
-A module for managing persistent storage of image labels using a JSON file."""
+A module for managing persistent storage of image labels using a JSON file.
+"""
 
 from typing import Dict, Set
 from index_storage import IndexStorage
@@ -24,12 +25,12 @@ class IndexAccess:
     def save_database(self) -> None:
         self.storage.save_database(self.database)
 
-    def add_image(self, image_path: str, labels: set[str]):
+    def add_image(self, image_path: str, labels: set[str]) -> None:
         """
-          Add an image with its associated labels to the database, or update existing labels.
+        Add an image with its associated labels to the database, or update existing labels.
 
-          :param image_path: Path to the image file.
-          :param labels: A set of labels to associate with the image.
+        :param image_path: Path to the image file.
+        :param labels: A set of labels to associate with the image.
         """
         if self.database.get(image_path) != labels:
             self.database[image_path] = set(labels)

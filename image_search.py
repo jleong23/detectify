@@ -1,5 +1,6 @@
 """
 image_search.py
+
 A command line interface for managing and searching images based on detected objects.
 """
 import os
@@ -11,7 +12,7 @@ from json_index_storage import JSONIndexStorage
 # Create a global instance of ImageSearchManager to manage image search operations
 storage = JSONIndexStorage()
 manager = ImageSearchManager(storage)
-image_directory = "example_images"
+IMAGE_DIRECTORY = "example_images"
 
 
 @click.group()
@@ -36,22 +37,23 @@ def add(image_path: str) -> None:
     """
     manager.add_image(image_path)
     labels = manager.get_labels(image_path)
-    print(f"Detected objects: {','.join(sorted(labels))}")
+    print(f"Detected objects: {', '.join(sorted(labels))}")
 
 
-def index_images(image_directory: str) -> None:
+def index_images(IMAGE_DIRECTORY: str) -> None:
     """
     Index all images in the specified directory or a single image file if they have not been indexed yet.
     :param image_path: Path to the directory or a single image file.
     """
-    if not os.path.exists(image_directory):
-        print(f"Path does not exist: {image_directory}")
+    if not os.path.exists(IMAGE_DIRECTORY):
+        print(f"Path does not exist: {IMAGE_DIRECTORY}")
         return
 
-    for filename in os.listdir(image_directory):
-        path = os.path.join(image_directory, filename)
-        if filename.lower().endswith(('.png', '.jpg', '.jpeg')):
-            if path not in manager.get_database():
+    database = manager.get_database()
+    for filename in os.listdir(IMAGE_DIRECTORY):
+        path = os.path.join(IMAGE_DIRECTORY, filename)
+        if filename.lower().endswith(('.jpg', '.jpeg')):
+            if path not in database:
                 manager.add_image(path)
 
 
@@ -59,7 +61,7 @@ def index_images(image_directory: str) -> None:
 @click.option('--all/--some', default=True, show_default=True,
               help='List images that match all/some query terms')
 @click.argument('terms', nargs=-1, required=True)
-def search(all, terms):
+def search(all: bool, terms) -> None:
     """
     Search for images matching the given object labels
 
@@ -67,7 +69,7 @@ def search(all, terms):
                 If False, return images that match any term.
     :param terms: Object labels to search for.
     """
-    index_images(image_directory)
+    index_images(IMAGE_DIRECTORY)
     matched_images = sorted(manager.search(terms, match_all=all))
 
     # Print the results
@@ -89,7 +91,7 @@ def similar(k, image_path):
     :param image_path: Path to the input image file.
     """
 
-    index_images(image_directory)
+    index_images(IMAGE_DIRECTORY)
 
     # Get top k similar images with scores
     image_scores = manager.find_similar(image_path, k=k, return_scores=True)

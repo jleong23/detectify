@@ -1,30 +1,26 @@
 """
-Matching Engine
-This module provides functionality to find similar images based on their labels.
+matching_engine.py 
+
+This module provides functionality to find similar images based on their labels using a similarity calculation.
 """
 import numpy as np
 from object_detector import ALL_LABELS
-from similarity_calculation import ISimilarityCalculator, CosineSimilarity
-from typing import Set, Dict, List, Tuple
-
-# def cosine_similarity(vec1: np.ndarray, vec2: np.ndarray) -> float:
-#     """
-#     Calculate the cosine similarity between two vectors.
-#     """
-#     dot_product = np.dot(vec1, vec2)
-#     norm_product = np.linalg.norm(vec1) * np.linalg.norm(vec2)
-#     return dot_product / norm_product if norm_product != 0 else 0.0
+from similarity_calculation import ISimilarityCalculator
+from typing import List, Tuple
 
 
-def find_similar_images(image_labels: set[str], database: dict[str, set[str]], k: int, calculation: ISimilarityCalculator, exclude_path: str) -> list[tuple[str, float]]:
+def find_similar_images(image_labels: set[str], database: dict[str, set[str]], k: int, calculation: ISimilarityCalculator, exclude_path: str) -> List[Tuple[str, float]]:
     """
     Find the top k most similar images in the database based on their labels.
 
     :param image_labels: Labels of the input image.
     :param database: A dictionary where keys are image paths and values are sets of labels.
     :param k: Number of top similar images to return.
+    :param exclude_path: Remove the input image label itself.
     :return: A list of tuples containing image paths and their similarity scores, sorted by score.
     """
+    if not database:
+        return []
 
     results = []
     for path, labels in database.items():

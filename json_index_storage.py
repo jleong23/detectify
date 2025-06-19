@@ -1,3 +1,8 @@
+"""
+json_index_storage.py
+
+Implements IndexStorage interfaces.
+"""
 import os
 import json
 from typing import Dict, Set
@@ -5,6 +10,10 @@ from index_storage import IndexStorage
 
 
 class JSONIndexStorage(IndexStorage):
+    """
+    A implementation of IndexStorage that pass in image label data in a JSON file on local filesystem.
+    """
+
     def __init__(self, db_file="image_index.json"):
         self.db_file = db_file
 

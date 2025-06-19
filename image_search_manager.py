@@ -2,10 +2,9 @@
 ImageSearchManager class for managing image search operations.
 """
 from matching_engine import find_similar_images
-from object_detector import detect_objects
+from object_detector import detect_objects, ALL_LABELS
 from index_access import IndexAccess
 from similarity_calculation import CosineSimilarity
-from object_detector import ALL_LABELS
 from index_storage import IndexStorage
 
 
@@ -16,7 +15,9 @@ class ImageSearchManager:
     """
 
     def __init__(self, storage: IndexStorage):
-        # Initialise IndexAccess instance
+        """
+        Initialise ImageSearchManager with storage.
+        """
         self.index = IndexAccess(storage)
 
     def add_image(self, image_path: str) -> None:
@@ -108,12 +109,12 @@ class ImageSearchManager:
         Detects objects in the image and returns their labels.
 
         :param image_path: Path to the image file.
-        :return: List of labels detected in the image.
+        :return: Set of labels detected in the image.
         """
         return detect_objects(image_path)
 
     def get_database(self):
         """
-        :return: Dictionary containing image paths and their associated labels.
+        :return: Dictionary mapping image paths to sets of labels.
         """
         return self.index.database

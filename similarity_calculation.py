@@ -1,22 +1,37 @@
+"""
+similarity_calculation.py
+
+Implements interface for calculating similarity between sets of labels.
+"""
 from abc import ABC, abstractmethod
 import numpy as np
-from typing import Set
+from typing import Set, Dict
 from object_detector import ALL_LABELS
 
 
 class ISimilarityCalculator(ABC):
+    """
+    Abstract class defining interface for similarity calculations.
+    """
     @abstractmethod
     def calculate_similarity(self, label1: Set[str], label2: Set[str]) -> float:
         pass
 
 
 class CosineSimilarity(ISimilarityCalculator):
-    def __init__(self, all_labels: dict[int, str]):
+    """
+    Calculates cosine similarity between 2 sets of labels.
+    """
+
+    def __init__(self, all_labels: Dict[int, str]):
         self.all_labels = all_labels
 
     def encode_labels(self, labels: set[str]) -> np.ndarray:
         """
         Convert a label set to a binary vector based on ALL_LABELS.
+
+        :param labels: Set of labels to encode.
+        : return: A binary numpy arrray represnting each label.
         """
         sorted_labels = sorted(self.all_labels.values())
         return np.array([1 if label in labels else 0 for label in sorted_labels])
