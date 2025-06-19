@@ -2,6 +2,7 @@
 Object detection using TensorFlow's MobileNet Single Shot Detection model.
 """
 
+from image_access import load_image
 import os
 from PIL import Image
 import tensorflow as tf
@@ -110,11 +111,13 @@ def load_model():
 detection_model = load_model()
 
 
-def detect_objects(image):
+def detect_objects(image_path):
     """Detects objects in image and returns the set of labels for the objects"""
-    image = Image.open(image).convert('RGB')
-    image = np.asarray(image)
-    input_tensor = tf.convert_to_tensor(image)
+    image_data = load_image(image_path)
+    if image_data is None:
+        return set()
+
+    input_tensor = tf.convert_to_tensor(image_data)
     input_tensor = tf.expand_dims(input_tensor, axis=0)
 
     output_dict = detection_model(input_tensor)
@@ -131,4 +134,5 @@ def detect_objects(image):
             label = ALL_LABELS.get(class_id)
             if label:
                 labels.add(label)
+
     return labels

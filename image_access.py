@@ -1,4 +1,6 @@
 """
+image_access.py
+
 This module provides functionality to load images from a specified file path.
 """
 

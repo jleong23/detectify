@@ -1,4 +1,6 @@
 """
+image_search_manager.py 
+
 ImageSearchManager class for managing image search operations.
 """
 from matching_engine import find_similar_images
