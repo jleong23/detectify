@@ -1,10 +1,12 @@
 from image_search_manager import ImageSearchManager
 import pytest
+from json_index_storage import JSONIndexStorage
 
 
 @pytest.fixture
 def manager():
-    manager = ImageSearchManager()
+    storage = JSONIndexStorage()
+    manager = ImageSearchManager(storage)
     manager.index.database = {}
     manager.index.save_database = lambda: None
 

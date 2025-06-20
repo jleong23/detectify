@@ -1,10 +1,27 @@
 from index_access import IndexAccess
 import pytest
+from index_storage import IndexStorage
+
+
+class InMemoryStorage(IndexStorage):
+    """
+    A mock in-memory storage for testing
+    """
+
+    def __init__(self):
+        self._db = {}
+
+    def load_database(self):
+        return self._db.copy()
+
+    def save_database(self, db):
+        self._db = db.copy()
 
 
 @pytest.fixture
-def index(tmp_path):
-    return IndexAccess(tmp_path / "test_index.json")
+def index():
+    storage = InMemoryStorage()
+    return IndexAccess(storage)
 
 
 def test_add_image(index):
