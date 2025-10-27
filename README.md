@@ -1,6 +1,6 @@
 # 🖼️ Detectify
 
-**ImageSeeker** is a command-line tool for object detection and image search.  
+**Detectify** is a command-line tool for object detection and image search.  
 It lets you add images, automatically detect objects, search by object type, find similar images, and list all indexed results — all from your terminal.
 
 ## 📦 Prerequisites
@@ -169,4 +169,4 @@ example_images/image6.jpg: chair,couch
 
 ## 🧠 Summary
 
-ImageSeeker combines computer vision and search algorithms to make image organization and discovery simple and efficient — all within the command line
+Detectify combines computer vision and search algorithms to make image organization and discovery simple and efficient — all within the command line
